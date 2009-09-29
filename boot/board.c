@@ -18,34 +18,35 @@
 #include <boot/flash.h>
 #include <msm7k/shared.h>
 
+static unsigned apps_flash_start = 551;
 ptentry PTABLE[] = {
     {
-        .start = 555,
+        .start = 4,
         .length = 40,
         .name = "boot",
     },
     {
-        .start = 611,
+        .start = 60,
         .length = 40,
         .name = "cache",
     },
     {
-        .start = 651,
+        .start = 100,
         .length = 40,
         .name = "recovery",
     },
     {
-        .start = 691,
+        .start = 140,
         .length = 3,
         .name = "splash",
     },
     {
-        .start = 694,
+        .start = 143,
         .length = 552,
         .name = "system",
     },
     {
-        .start = 1246,
+        .start = 695,
         .length = 801,
         .name = "userdata",
     },
@@ -54,7 +55,7 @@ ptentry PTABLE[] = {
     },
 };
 
-const char *board_cmdline(void) 
+const char *board_cmdline(void)
 {
     return "mem=201M console=ttyMSM2,115200n8";
 }
@@ -68,15 +69,28 @@ unsigned board_machtype(void)
 void board_init()
 {
     unsigned n;
-    
+
     /* if we already have partitions from elsewhere,
     ** don't use the hardcoded ones
     */
+
+    if(smem_ptable_get_apps_flash_start() != 0xFFFFFFFF) {
+        apps_flash_start = smem_ptable_get_apps_flash_start();
+    }
+
     if(flash_get_ptn_count() == 0) {
         for(n = 0; PTABLE[n].name[0]; n++) {
+            PTABLE[n].start += apps_flash_start;
             flash_add_ptn(PTABLE + n);
         }
     }
+
+    // add modem partition
+    ptentry* modem_ptentry = smem_ptable_get_modem_ptentry();
+    if (modem_ptentry) {
+        flash_add_ptn(modem_ptentry);
+    }
+ 
 
     // TODO - disable UART init on 7x27 due to issues
     //        with modem on 1004 build
