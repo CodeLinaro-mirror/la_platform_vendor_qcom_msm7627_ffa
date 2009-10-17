@@ -9,5 +9,6 @@ $(call inherit-product, build/target/product/generic_with_google.mk)
 include frameworks/base/data/sounds/OriginalAudio.mk
 
 # Overrides
+PRODUCT_BRAND := qcom
 PRODUCT_NAME := msm7627_ffa
 PRODUCT_DEVICE := msm7627_ffa
