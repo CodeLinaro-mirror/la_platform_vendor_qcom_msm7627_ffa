@@ -61,7 +61,7 @@ QCOM_TARGET_PRODUCT := msm7627_ffa
 BOARD_KERNEL_BASE    := 0x00200000
 BOARD_NAND_PAGE_SIZE := 2048
 
-BOARD_KERNEL_CMDLINE := mem=212M console=ttyDCC0 androidboot.hardware=qcom
+BOARD_KERNEL_CMDLINE := console=ttyDCC0 androidboot.hardware=qcom
 BOARD_EGL_CFG := device/qcom/$(TARGET_PRODUCT)/egl.cfg
 
 BOARD_BOOTIMAGE_PARTITION_SIZE := 0x00500000
