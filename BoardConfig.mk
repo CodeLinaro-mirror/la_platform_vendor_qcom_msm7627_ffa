@@ -54,6 +54,8 @@ TARGET_GLOBAL_CFLAGS += -mfpu=vfp -mfloat-abi=softfp
 TARGET_GLOBAL_CPPFLAGS += -mfpu=vfp -mfloat-abi=softfp
 TARGET_CPU_ABI := armeabi
 TARGET_ARCH_VARIANT := armv5te-vfp
+#if TARGET_GRALLOC_USES_ASHMEM is enabled, set debug.sf.hw=1 in system.prop
+TARGET_GRALLOC_USES_ASHMEM := true
 TARGET_BOARD_PLATFORM := msm7k
 TARGET_BOOTLOADER_BOARD_NAME := MSM7627_FFA
 QCOM_TARGET_PRODUCT := msm7627_ffa
